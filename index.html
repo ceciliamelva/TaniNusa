@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaniNusa — Digitalisasi Ketahanan Pangan Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#0B2518;--gm:#174229;--gl:#1F6041;--ga:#2A8055;--gs:#3D9E6C;
+  --gold:#C8922A;--gold-l:#E8B84B;--gold-bg:#FDF6E8;--gold-d:#9B6E1A;
+  --cream:#F6F2EB;--cream-d:#EDE6D8;--cream-dd:#DDD5C4;
+  --text:#1A1E16;--text-m:#3D4A38;--text-s:#6B7A63;
+  --white:#FDFBF7;
+  --info-bg:#EFF6FF;--info-text:#1E40AF;--info-border:#BFDBFE;
+  --success-bg:#F0FDF4;--success-text:#15803D;--success-border:#BBF7D0;
+  --warn-bg:#FFFBEB;--warn-text:#92400E;--warn-border:#FDE68A;
+  --danger-bg:#FEF2F2;--danger-text:#991B1B;--danger-border:#FECACA;
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'DM Serif Display',serif;font-weight:400}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--gd);border-bottom:1px solid rgba(255,255,255,.08);padding:0 4%}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-icon{width:32px;height:32px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:18px;height:18px;fill:var(--gd)}
+.logo-text{font-family:'DM Serif Display',serif;font-size:20px;color:var(--white)}
+.logo-text span{color:var(--gold)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:var(--r8);transition:.2s;cursor:pointer;background:none;border:none;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.09)}
+.nav-cta{background:var(--gold);color:var(--gd)!important;padding:7px 16px!important;border-radius:var(--r8);font-weight:600!important}
+.nav-cta:hover{background:var(--gold-l)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:60px}
+.page.active{display:block}
+
+/* ============ SHARED COMPONENTS ============ */
+.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;display:inline-flex;align-items:center;gap:4px}
+.badge.green{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success-border)}
+.badge.amber{background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border)}
+.badge.blue{background:var(--info-bg);color:var(--info-text);border:1px solid var(--info-border)}
+.badge.red{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger-border)}
+.badge.dark{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+
+.btn-primary{background:var(--gold);color:var(--gd);padding:11px 22px;border-radius:var(--r8);font-weight:600;font-size:14px;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-outline-w{background:transparent;color:rgba(255,255,255,.8);padding:11px 22px;border-radius:var(--r8);font-weight:500;font-size:14px;cursor:pointer;border:1px solid rgba(255,255,255,.2);transition:.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-outline-w:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost{background:var(--white);color:var(--text-m);padding:8px 16px;border-radius:var(--r8);font-weight:500;font-size:13px;cursor:pointer;border:1px solid var(--cream-dd);transition:.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-ghost:hover{background:var(--cream-d)}
+.btn-green{background:var(--gl);color:#fff;padding:10px 20px;border-radius:var(--r8);font-weight:600;font-size:13px;cursor:pointer;border:none;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-green:hover{background:var(--gm)}
+
+.card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r16);padding:24px}
+.card-sm{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:18px}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.card-title{font-weight:600;font-size:15px;color:var(--gd)}
+.card-sub{font-size:12px;color:var(--text-s);margin-top:3px}
+
+.sec-inner{max-width:1280px;margin:0 auto}
+.sec-tag{font-size:11px;font-weight:600;color:var(--gl);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:clamp(24px,3vw,40px);color:var(--gd);margin-bottom:14px;line-height:1.15}
+.sec-sub{color:var(--text-s);font-size:15px;line-height:1.75;max-width:540px}
+
+/* ============ LANDING ============ */
+.hero{background:var(--gd);padding:80px 4% 60px;position:relative;overflow:hidden}
+.hero-geo{position:absolute;inset:0;overflow:hidden;opacity:.04}
+.hero-geo svg{width:100%;height:100%}
+.hero-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,146,42,.15);border:1px solid rgba(200,146,42,.28);border-radius:100px;padding:5px 14px;margin-bottom:22px}
+.hero-badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.hero-badge-text{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,3.8vw,52px);color:var(--white);line-height:1.1;margin-bottom:18px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.58);font-size:15px;line-height:1.75;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px}
+.hero-pillar{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r12);padding:14px;text-align:center;cursor:pointer;transition:.2s}
+.hero-pillar:hover{background:rgba(255,255,255,.09);border-color:rgba(200,146,42,.3)}
+.hp-icon{font-size:22px;margin-bottom:6px}
+.hp-label{font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+.hp-sub{font-size:10px;color:rgba(255,255,255,.38);margin-top:2px}
+
+/* Satellite card */
+.satellite-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r16);padding:20px}
+.sat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sat-title{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase}
+.sat-live{display:flex;align-items:center;gap:6px;font-size:11px;color:#4ADE80;font-weight:600}
+.sat-dot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:blink 1.5s infinite}
+.field-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;border-radius:var(--r8);overflow:hidden;aspect-ratio:2.5/1}
+.fc{border-radius:1px;transition:.4s}
+.fc-a{background:#2D7A4F}.fc-b{background:#1F6041}.fc-c{background:#3D9E68}.fc-d{background:#C8922A;opacity:.6}.fc-e{background:#4FAB7A}.fc-f{background:#174229}.fc-g{background:#5DBB63}
+.ndvi-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ndvi-bar{flex:1;height:5px;background:linear-gradient(to right,#8B4513,#D4A017,#90EE90,#228B22,#006400);border-radius:3px}
+.ndvi-labels{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.3);margin-top:3px}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ms{background:rgba(255,255,255,.06);border-radius:var(--r8);padding:10px 12px}
+.ms-val{font-family:'DM Serif Display',serif;font-size:18px;color:var(--white)}
+.ms-val em{font-style:normal;font-size:11px;color:var(--gold)}
+.ms-lbl{font-size:10px;color:rgba(255,255,255,.38);margin-top:1px}
+
+/* stats bar */
+.stats-bar{background:var(--gm);border-bottom:1px solid rgba(255,255,255,.06);padding:20px 4%}
+.stats-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.stat-item{padding:12px 20px;border-right:1px solid rgba(255,255,255,.07);text-align:center}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'DM Serif Display',serif;font-size:26px;color:var(--white)}
+.stat-num em{color:var(--gold);font-style:normal}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.38);margin-top:1px;line-height:1.4}
+
+/* section */
+section{padding:64px 4%}
+
+/* modules grid */
+.modules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.mod-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r16);padding:28px 24px;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.mod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:.3s}
+.mod-card.c1::before{background:var(--gold)}.mod-card.c2::before{background:var(--gl)}.mod-card.c3::before{background:#1E40AF}.mod-card.c4::before{background:#BE185D}
+.mod-card:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(11,37,24,.1)}
+.mod-card:hover::before{transform:scaleX(1)}
+.mod-icon{width:44px;height:44px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:20px}
+.mod-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--gd);margin-bottom:8px}
+.mod-desc{color:var(--text-s);font-size:13px;line-height:1.7}
+.mod-link{display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:12px;font-weight:600;color:var(--gl);text-decoration:none;cursor:pointer}
+
+/* flow */
+.flow-dark{background:var(--gd);padding:64px 4%}
+.flow-dark .sec-title{color:var(--white)}
+.flow-dark .sec-tag{color:var(--gold)}
+.flow-dark .sec-sub{color:rgba(255,255,255,.5)}
+.flow-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px;position:relative}
+.flow-steps::before{content:'';position:absolute;top:26px;left:8%;right:8%;height:1px;background:linear-gradient(to right,rgba(200,146,42,.15),rgba(200,146,42,.5),rgba(200,146,42,.15))}
+.fstep{text-align:center;padding:0 8px;position:relative;z-index:1}
+.fstep-num{width:52px;height:52px;border-radius:50%;background:rgba(200,146,42,.12);border:1.5px solid rgba(200,146,42,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold)}
+.fstep-num.done{background:rgba(63,160,97,.2);border-color:rgba(63,160,97,.4);color:#4ADE80}
+.fstep-title{font-weight:600;color:var(--white);font-size:12px;margin-bottom:5px}
+.fstep-desc{color:rgba(255,255,255,.38);font-size:11px;line-height:1.55}
+
+/* impact grid */
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.impact-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r16);padding:24px;border-top:3px solid transparent}
+.impact-card.ic-green{border-top-color:var(--gl)}.impact-card.ic-gold{border-top-color:var(--gold)}.impact-card.ic-blue{border-top-color:#3B82F6}
+.ic-who{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-s);margin-bottom:8px}
+.ic-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gd);margin-bottom:8px}
+.ic-desc{color:var(--text-s);font-size:13px;line-height:1.7}
+.ic-num{font-family:'DM Serif Display',serif;font-size:32px;margin-bottom:4px}
+.ic-num.green{color:var(--gl)}.ic-num.gold{color:var(--gold)}.ic-num.blue{color:#3B82F6}
+
+/* cta */
+.cta-sec{background:linear-gradient(135deg,var(--gm) 0%,var(--gd) 100%);padding:72px 4%;text-align:center}
+.cta-sec h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,42px);color:var(--white);margin-bottom:14px}
+.cta-sec p{color:rgba(255,255,255,.55);max-width:480px;margin:0 auto 32px;font-size:15px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{background:var(--gd);padding:36px 4%;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{color:rgba(255,255,255,.28);font-size:12px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,.3);font-size:12px;text-decoration:none;transition:.2s}
+.footer-links a:hover{color:rgba(255,255,255,.65)}
+
+/* ============ DASHBOARD ============ */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+.sidebar{background:var(--gd);padding:20px 0;display:flex;flex-direction:column;gap:0}
+.sidebar-user{padding:0 16px 18px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+.su-avatar{width:38px;height:38px;border-radius:50%;background:rgba(200,146,42,.2);border:1px solid rgba(200,146,42,.3);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:16px;color:var(--gold);margin-bottom:8px}
+.su-name{font-weight:600;font-size:13px;color:rgba(255,255,255,.85)}
+.su-id{font-size:10px;color:rgba(255,255,255,.3);margin-top:1px}
+.sb-section{padding:6px 0}
+.sb-label{font-size:9px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.22);text-transform:uppercase;padding:4px 18px 8px}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 18px;color:rgba(255,255,255,.5);font-size:12px;font-weight:500;cursor:pointer;transition:.15s;border:none;background:none;width:100%;text-align:left;border-right:2px solid transparent}
+.sb-link:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04)}
+.sb-link.active{color:#fff;background:rgba(200,146,42,.12);border-right-color:var(--gold)}
+.sb-link svg{width:14px;height:14px;flex-shrink:0;opacity:.7}
+.sb-link.active svg{opacity:1}
+.sb-badge{margin-left:auto;background:var(--gold);color:var(--gd);font-size:9px;font-weight:700;padding:1px 6px;border-radius:100px}
+.dash-main{background:var(--cream);padding:28px;overflow-y:auto}
+.page-header{margin-bottom:24px}
+.page-header h2{font-family:'DM Serif Display',serif;font-size:24px;color:var(--gd)}
+.page-header p{color:var(--text-s);font-size:13px;margin-top:4px}
+.dash-actions{display:flex;gap:8px;margin-top:12px}
+
+/* metric cards */
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:18px}
+.mc-label{font-size:10px;font-weight:600;color:var(--text-s);letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px}
+.mc-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--gd);line-height:1}
+.mc-sub{font-size:11px;color:var(--text-s);margin-top:5px}
+.mc-change{font-size:11px;font-weight:600;margin-top:5px}
+.mc-change.up{color:var(--success-text)}.mc-change.dn{color:var(--danger-text)}.mc-change.neutral{color:var(--text-s)}
+
+/* charts row */
+.charts-row{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:20px}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:120px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-wrap{flex:1;display:flex;align-items:flex-end;width:100%}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:4px}
+.bar.gl{background:var(--gl)}.bar.gold{background:var(--gold)}.bar.gray{background:var(--cream-dd)}
+.bar-lbl{font-size:9px;color:var(--text-s);text-align:center}
+.spacer{width:8px;flex-shrink:0}
+
+/* score ring */
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;padding:8px 0}
+.score-ring{position:relative;display:inline-block}
+.score-ring svg{transform:rotate(-90deg)}
+.score-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-val strong{font-family:'DM Serif Display',serif;font-size:32px;color:var(--gd);line-height:1}
+.score-val span{font-size:10px;color:var(--text-s);margin-top:1px}
+.score-label{font-weight:600;font-size:12px;color:var(--success-text);margin-top:6px}
+.sb-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--cream);font-size:12px}
+.sb-row:last-child{border-bottom:none}
+.sb-key{color:var(--text-s);flex:1}
+.sb-bar{flex:1;height:4px;background:var(--cream-d);border-radius:2px;overflow:hidden}
+.sb-fill{height:100%;border-radius:2px;background:var(--gl)}
+.sb-val{font-weight:600;color:var(--gd);min-width:28px;text-align:right;font-size:11px}
+
+/* table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-size:10px;font-weight:600;color:var(--text-s);letter-spacing:.06em;text-transform:uppercase;padding:0 10px 8px;border-bottom:1px solid var(--cream-dd)}
+td{padding:10px;border-bottom:1px solid var(--cream);color:var(--text)}
+td:first-child{font-weight:500}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--cream)}
+.td-green{color:var(--success-text);font-weight:600}
+
+/* ndvi map */
+.ndvi-map{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;border-radius:var(--r8);overflow:hidden;aspect-ratio:3.5/1}
+.nc{border-radius:1px}
+.nc-0{background:#8B4513}.nc-1{background:#A0522D}.nc-2{background:#C8922A}.nc-3{background:#D4A017}.nc-4{background:#B5D87A}.nc-5{background:#5DBB63}.nc-6{background:#2D7A4F}.nc-7{background:#1F6041}.nc-8{background:#174229}.nc-9{background:#0F3320}
+
+/* ============ VALIDASI PAGE ============ */
+.val-layout{max-width:900px;margin:0 auto;padding:40px 5%}
+.val-header{text-align:center;margin-bottom:36px}
+.val-header h2{font-family:'DM Serif Display',serif;font-size:32px;color:var(--gd);margin-bottom:10px}
+.val-header p{color:var(--text-s);font-size:15px;line-height:1.7}
+
+/* toggle */
+.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;background:var(--cream-d);border-radius:var(--r12);padding:6px}
+.type-btn{padding:14px;border-radius:var(--r8);border:none;background:transparent;cursor:pointer;transition:.2s;text-align:left;font-family:'Plus Jakarta Sans',sans-serif}
+.type-btn.active{background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.type-btn-icon{font-size:22px;margin-bottom:6px}
+.type-btn-title{font-weight:600;font-size:14px;color:var(--gd);display:block}
+.type-btn-sub{font-size:11px;color:var(--text-s)}
+
+/* criteria checklist */
+.criteria-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.criteria-item{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:16px;display:flex;align-items:flex-start;gap:12px;transition:.2s}
+.criteria-item.pass{border-color:var(--success-border);background:var(--success-bg)}
+.criteria-item.fail{border-color:var(--danger-border);background:var(--danger-bg)}
+.criteria-item.warn{border-color:var(--warn-border);background:var(--warn-bg)}
+.criteria-item.check{border-color:var(--info-border)}
+.ci-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+.ci-icon.pass{background:var(--success-text);color:#fff}
+.ci-icon.fail{background:var(--danger-text);color:#fff}
+.ci-icon.warn{background:var(--warn-text);color:#fff}
+.ci-icon.check{background:var(--info-bg);color:var(--info-text);border:1px solid var(--info-border)}
+.ci-title{font-weight:600;font-size:13px;color:var(--gd)}
+.ci-detail{font-size:11px;color:var(--text-s);margin-top:3px;line-height:1.5}
+.ci-result{font-size:11px;font-weight:600;margin-top:4px}
+.ci-result.pass{color:var(--success-text)}.ci-result.fail{color:var(--danger-text)}.ci-result.warn{color:var(--warn-text)}
+
+/* result box */
+.val-result{border-radius:var(--r16);padding:28px;margin-top:24px}
+.val-result.layak{background:var(--gd);border:1px solid rgba(74,222,128,.2)}
+.val-result.tidak{background:var(--danger-bg);border:1px solid var(--danger-border)}
+.val-result.partial{background:var(--warn-bg);border:1px solid var(--warn-border)}
+.vr-top{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.vr-icon{font-size:36px}
+.vr-title{font-family:'DM Serif Display',serif;font-size:24px}
+.vr-title.white{color:var(--white)}.vr-title.dark{color:var(--gd)}
+.vr-sub{font-size:13px;margin-top:4px}
+.vr-sub.light{color:rgba(255,255,255,.55)}.vr-sub.muted{color:var(--text-s)}
+.vr-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.vrd{background:rgba(255,255,255,.08);border-radius:var(--r8);padding:12px}
+.vrd.light-bg{background:rgba(0,0,0,.04)}
+.vrd-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em}
+.vrd-label.dark{color:var(--text-s)}
+.vrd-val{font-weight:600;color:var(--white);font-size:14px;margin-top:4px}
+.vrd-val.dark{color:var(--gd)}
+.vr-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* form fields */
+.field-group{margin-bottom:16px}
+.field-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--text-s);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:9px 13px;border-radius:var(--r8);border:1px solid var(--cream-dd);background:var(--cream);font-size:13px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gl);background:var(--white)}
+.field textarea{resize:vertical;min-height:80px}
+
+/* steps nav */
+.steps-nav{display:flex;align-items:center;gap:0;margin-bottom:28px}
+.step-item{display:flex;align-items:center;gap:8px;flex:1}
+.step-item:last-child{flex:none}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--cream-dd);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text-s);flex-shrink:0;transition:.3s}
+.step-circle.active{border-color:var(--gl);background:var(--gl);color:#fff}
+.step-circle.done{border-color:var(--gl);background:var(--gl);color:#fff}
+.step-label{font-size:12px;font-weight:500;color:var(--text-s);white-space:nowrap}
+.step-label.active{color:var(--gd);font-weight:600}
+.step-line{flex:1;height:1px;background:var(--cream-dd);margin:0 8px}
+.step-line.done{background:var(--gl)}
+
+/* ============ MONITORING PAGE ============ */
+.mon-layout{max-width:1200px;margin:0 auto;padding:32px 4%}
+.mon-header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.season-tabs{display:flex;gap:8px;margin-bottom:24px}
+.season-tab{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--cream-dd);background:var(--white);color:var(--text-m);transition:.2s}
+.season-tab:hover,.season-tab.active{background:var(--gd);color:#fff;border-color:var(--gd)}
+
+/* Timeline */
+.mon-timeline{display:grid;grid-template-columns:1fr;gap:0}
+.tl-phase{display:grid;grid-template-columns:140px 1fr;gap:0;position:relative}
+.tl-phase::before{content:'';position:absolute;left:55px;top:40px;bottom:0;width:2px;background:var(--cream-dd)}
+.tl-phase:last-child::before{display:none}
+.tl-left{padding:16px 16px 16px 0;display:flex;flex-direction:column;align-items:flex-end;position:relative;z-index:1}
+.tl-dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;flex-shrink:0}
+.tl-dot.done{background:var(--gl)}.tl-dot.active{background:var(--gold)}.tl-dot.pending{background:var(--cream-dd)}.tl-dot.warn{background:var(--danger-text)}
+.tl-date{font-size:10px;color:var(--text-s);margin-top:6px;text-align:right}
+.tl-phase-label{font-size:10px;font-weight:600;color:var(--text-s);text-align:right;letter-spacing:.04em}
+.tl-content{padding:12px 0 24px 24px}
+.tl-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:18px;transition:.2s}
+.tl-card.active-card{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,146,42,.08)}
+.tl-card.done-card{border-color:var(--success-border)}
+.tl-card.pending-card{background:var(--cream);border-style:dashed}
+.tl-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.tl-card-title{font-weight:600;font-size:14px;color:var(--gd)}
+.tl-card-sub{font-size:11px;color:var(--text-s);margin-top:3px}
+
+/* Before/After comparison */
+.ba-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:0}
+.ba-side{padding:12px}
+.ba-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ba-label.before{color:var(--text-s)}.ba-label.after{color:var(--success-text)}
+.ba-divider{background:var(--cream-dd)}
+.ba-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--cream);font-size:12px}
+.ba-row:last-child{border-bottom:none}
+.ba-key{color:var(--text-s)}
+.ba-val{font-weight:600;color:var(--gd)}
+.ba-val.improved{color:var(--success-text)}
+.ba-val.declined{color:var(--danger-text)}
+
+/* delta card */
+.delta-strip{background:var(--gd);border-radius:var(--r12);padding:16px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.delta-item{text-align:center}
+.delta-val{font-family:'DM Serif Display',serif;font-size:22px;color:var(--gold)}
+.delta-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px}
+
+/* report form */
+.report-form{display:grid;gap:12px}
+.upload-area{border:2px dashed var(--cream-dd);border-radius:var(--r12);padding:24px;text-align:center;cursor:pointer;transition:.2s;background:var(--cream)}
+.upload-area:hover{border-color:var(--gl);background:var(--success-bg)}
+.upload-icon{font-size:28px;margin-bottom:8px}
+.upload-label{font-size:13px;color:var(--text-s)}
+.upload-label strong{color:var(--gl)}
+
+/* progress tracker */
+.progress-track{display:flex;gap:0;border-radius:var(--r8);overflow:hidden;height:8px;margin:10px 0}
+.pt-seg{transition:.3s}
+.kewajiban-box{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r12);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;margin-top:12px}
+.kb-icon{font-size:18px;flex-shrink:0}
+.kb-title{font-weight:600;font-size:13px;color:var(--warn-text)}
+.kb-desc{font-size:11px;color:var(--text-m);margin-top:3px;line-height:1.5}
+
+/* subsidi list */
+.subsidi-list{display:grid;gap:12px}
+.subsidi-item{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.si-top{display:flex;align-items:center;gap:10px}
+.si-icon{font-size:22px}
+.si-name{font-weight:600;font-size:14px;color:var(--gd)}
+.si-detail{font-size:12px;color:var(--text-s);margin-top:2px}
+.si-meta{display:flex;align-items:center;gap:16px;text-align:right}
+.si-amount{font-family:'DM Serif Display',serif;font-size:18px;color:var(--gd)}
+.si-unit{font-size:11px;color:var(--text-s)}
+
+/* Effectiveness summary */
+.eff-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.eff-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:18px;text-align:center}
+.eff-card-val{font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:4px}
+.eff-card-val.green{color:var(--gl)}.eff-card-val.gold{color:var(--gold)}.eff-card-val.blue{color:#3B82F6}
+.eff-card-lbl{font-size:11px;color:var(--text-s)}
+.eff-card-change{font-size:11px;font-weight:600;color:var(--success-text);margin-top:4px}
+
+/* ============ MARKETPLACE ============ */
+.mkt-layout{max-width:1200px;margin:0 auto;padding:28px 4%}
+.mkt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.harga-panel{background:var(--gm);border-radius:var(--r12);padding:16px 20px;margin-bottom:20px}
+.hp-title{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hp-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.harga-items{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.hi{text-align:center}
+.hi-name{font-size:10px;color:rgba(255,255,255,.4)}
+.hi-price{font-weight:600;font-size:15px;color:var(--white)}
+.hi-change{font-size:10px;font-weight:600;margin-top:2px}
+.hi-up{color:#4ADE80}.hi-dn{color:#F87171}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filter-chip{padding:5px 14px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--cream-dd);background:var(--white);color:var(--text-m);transition:.15s}
+.filter-chip:hover,.filter-chip.active{background:var(--gd);color:#fff;border-color:var(--gd)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prod-card{background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);overflow:hidden;transition:.25s;cursor:pointer}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(11,37,24,.1)}
+.prod-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.prod-badge-wrap{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.prod-body{padding:14px}
+.prod-name{font-weight:600;font-size:13px;color:var(--gd);margin-bottom:3px}
+.prod-farmer{font-size:11px;color:var(--text-s);margin-bottom:8px}
+.prod-farmer strong{color:var(--gl)}
+.prod-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.prod-price{font-family:'DM Serif Display',serif;font-size:18px;color:var(--gd)}
+.prod-price small{font-size:11px;color:var(--text-s);font-family:'Plus Jakarta Sans',sans-serif}
+.prod-ref{font-size:10px;color:var(--text-s);margin-top:1px}
+.prod-stock{font-size:10px;color:var(--text-s)}
+.seller-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:2px 9px;border-radius:100px;letter-spacing:.03em}
+.seller-petani{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.seller-poktan{background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE}
+.seller-koperasi{background:#FDF4FF;color:#7E22CE;border:1px solid #E9D5FF}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){.modules-grid{grid-template-columns:1fr 1fr}.flow-steps{grid-template-columns:repeat(3,1fr)}.stats-inner{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.satellite-card{display:none}}
+@media(max-width:768px){.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.metrics-row,.charts-row,.bottom-row,.eff-summary,.vr-details,.criteria-grid,.ba-grid,.delta-strip,.impact-grid,.field-row-2,.product-grid,.harga-items{grid-template-columns:1fr}.tl-phase{grid-template-columns:80px 1fr}.fstep-desc{display:none}.modules-grid{grid-template-columns:1fr}}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.page.active>*:first-child{animation:fadeUp .4s ease both}
+</style>
+</head>
+<body>
+
+<!-- =================== NAV =================== -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goPage('landing')">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 6 3 11c0 3 1.5 5.5 4 7l2 3h6l2-3c2.5-1.5 4-4 4-7 0-5-4-9-9-9zm0 4c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3z"/></svg></div>
+      <span class="logo-text">Tani<span>Nusa</span></span>
+    </div>
+    <div class="nav-links">
+      <button id="nl-landing" class="nav-link active" onclick="goPage('landing')">Beranda</button>
+      <button id="nl-validasi" class="nav-link" onclick="goPage('validasi')">Validasi Kelayakan</button>
+      <button id="nl-monitoring" class="nav-link" onclick="goPage('monitoring')">Monitoring Subsidi</button>
+      <button id="nl-marketplace" class="nav-link" onclick="goPage('marketplace')">Marketplace</button>
+      <button id="nl-dashboard" class="nav-link" onclick="goPage('dashboard')">Dashboard</button>
+      <button class="nav-link nav-cta" onclick="goPage('dashboard')">Masuk →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- =================== LANDING =================== -->
+<div id="page-landing" class="page active">
+
+  <div class="hero">
+    <div class="hero-geo">
+      <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+        <pattern id="g" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="rgba(200,146,42,.4)" stroke-width="0.5"/></pattern>
+        <rect width="100%" height="100%" fill="url(#g)"/>
+      </svg>
+    </div>
+    <div class="hero-inner" style="max-width:1280px;margin:0 auto">
+      <div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div><span class="hero-badge-text">Digitalisasi Ketahanan Pangan Indonesia 2025</span></div>
+        <h1>Pembiayaan petani<br>yang <em>tepat sasaran</em><br>dan subsidi yang <em>terukur</em></h1>
+        <p class="hero-sub">TaniNusa menggabungkan verifikasi kelayakan berbasis AI, marketplace langsung petani-konsumen, dan monitoring subsidi satelit — satu platform untuk memperkuat ketahanan pangan nasional dari hulu ke hilir.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goPage('validasi')">Cek Kelayakan Saya →</button>
+          <button class="btn-outline-w" onclick="goPage('monitoring')">Lihat Monitoring Subsidi</button>
+        </div>
+        <div class="hero-pillars">
+          <div class="hero-pillar" onclick="goPage('validasi')"><div class="hp-icon">✅</div><div class="hp-label">Validasi Kelayakan</div><div class="hp-sub">Subsidi & KUR otomatis</div></div>
+          <div class="hero-pillar" onclick="goPage('monitoring')"><div class="hp-icon">📡</div><div class="hp-label">Monitoring Subsidi</div><div class="hp-sub">Before/after per musim</div></div>
+          <div class="hero-pillar" onclick="goPage('marketplace')"><div class="hp-icon">🛒</div><div class="hp-label">Marketplace</div><div class="hp-sub">Jual langsung, harga adil</div></div>
+        </div>
+      </div>
+      <div class="satellite-card">
+        <div class="sat-header">
+          <span class="sat-title">Sentinel-2 NDVI · Karawang Barat</span>
+          <span class="sat-live"><span class="sat-dot"></span>LIVE</span>
+        </div>
+        <div class="field-grid" id="heroGrid"></div>
+        <div class="ndvi-bar-wrap">
+          <span style="font-size:9px;color:rgba(255,255,255,.35)">Kering</span>
+          <div class="ndvi-bar"></div>
+          <span style="font-size:9px;color:rgba(255,255,255,.35)">Subur</span>
+        </div>
+        <div class="ndvi-labels"><span>0.0</span><span>0.25</span><span>NDVI 0.5</span><span>0.75</span><span>1.0</span></div>
+        <div class="mini-stats">
+          <div class="ms"><div class="ms-val">0.72</div><div class="ms-lbl">NDVI rata-rata</div></div>
+          <div class="ms"><div class="ms-val">2.4<em>ha</em></div><div class="ms-lbl">Lahan aktif</div></div>
+          <div class="ms"><div class="ms-val">5.8<em>t</em></div><div class="ms-lbl">Est. yield/ha</div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:10px;color:rgba(255,255,255,.35);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase">Status Subsidi Musim Ini</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge dark">✓ Pupuk Urea 200kg</span>
+            <span class="badge dark">✓ NPK 100kg</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,.4);margin-left:auto">Laporan panen: <span style="color:#F59E0B;font-weight:600">14 hari lagi</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner" style="max-width:1280px;margin:0 auto">
+      <div class="stat-item"><div class="stat-num"><em>29</em>M</div><div class="stat-lbl">RT petani Indonesia</div></div>
+      <div class="stat-item"><div class="stat-num">Rp<em>54</em>T</div><div class="stat-lbl">Subsidi pupuk/tahun</div></div>
+      <div class="stat-item"><div class="stat-num"><em>30</em>%</div><div class="stat-lbl">Penerima subsidi tidak eligible (BPK 2022)</div></div>
+      <div class="stat-item"><div class="stat-num">Rp<em>300</em>T</div><div class="stat-lbl">Target KUR Himbara 2025</div></div>
+      <div class="stat-item"><div class="stat-num"><em>60</em>%</div><div class="stat-lbl">Margin hilang ke tengkulak</div></div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <section style="padding:64px 4%">
+    <div class="sec-inner">
+      <div class="sec-tag">Empat Pilar Platform</div>
+      <h2 class="sec-title">Dari validasi hingga verifikasi — <br>satu ekosistem data pertanian</h2>
+      <p class="sec-sub">Setiap modul saling menguatkan: data marketplace → credit score → akses KUR. Data satelit → validasi subsidi → laporan efektivitas Kementan.</p>
+      <div class="modules-grid">
+        <div class="mod-card c1" onclick="goPage('validasi')">
+          <div class="mod-icon" style="background:var(--gold-bg)">✅</div>
+          <div class="mod-title">Validasi Kelayakan</div>
+          <div class="mod-desc">Cek otomatis apakah petani memenuhi 7 kriteria subsidi pupuk atau layak KUR — berbasis data NDVI, e-RDKK, dan histori transaksi.</div>
+          <div class="mod-link" onclick="event.stopPropagation();goPage('validasi')">Cek kelayakan saya →</div>
+        </div>
+        <div class="mod-card c2" onclick="goPage('monitoring')">
+          <div class="mod-icon" style="background:var(--success-bg)">📡</div>
+          <div class="mod-title">Monitoring Subsidi</div>
+          <div class="mod-desc">Petani lapor progres tanam dan hasil panen per musim. Sistem bandingkan NDVI before/after + yield aktual vs estimasi untuk Kementan.</div>
+          <div class="mod-link" onclick="event.stopPropagation();goPage('monitoring')">Lihat monitoring →</div>
+        </div>
+        <div class="mod-card c3" onclick="goPage('marketplace')">
+          <div class="mod-icon" style="background:var(--info-bg)">🛒</div>
+          <div class="mod-title">Marketplace Langsung</div>
+          <div class="mod-desc">Jual hasil panen langsung ke pembeli institusional tanpa tengkulak. Harga referensi real-time PIHPS BI. Setiap transaksi membangun rekam jejak kredit.</div>
+          <div class="mod-link" onclick="event.stopPropagation();goPage('marketplace')">Buka marketplace →</div>
+        </div>
+        <div class="mod-card c4" onclick="goPage('dashboard')">
+          <div class="mod-icon" style="background:#FDF2F8">📊</div>
+          <div class="mod-title">Dashboard Petani</div>
+          <div class="mod-desc">Satu tampilan: pendapatan, credit score, status subsidi, NDVI lahan, dan kewajiban laporan — semua dalam satu dashboard.</div>
+          <div class="mod-link" onclick="event.stopPropagation();goPage('dashboard')">Buka dashboard →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <div class="flow-dark">
+    <div class="sec-inner">
+      <div class="sec-tag">Siklus Penuh</div>
+      <h2 class="sec-title" style="color:var(--white)">Dari registrasi hingga laporan efektivitas subsidi</h2>
+      <p class="sec-sub">Sistem tertutup yang menciptakan akuntabilitas: petani yang tidak lapor panen tidak dapat subsidi musim berikutnya.</p>
+      <div class="flow-steps">
+        <div class="fstep"><div class="fstep-num done">✓</div><div class="fstep-title">Registrasi</div><div class="fstep-desc">NIK + GPS lahan. Satelit ambil NDVI baseline otomatis.</div></div>
+        <div class="fstep"><div class="fstep-num done">✓</div><div class="fstep-title">Validasi Kelayakan</div><div class="fstep-desc">AI cek 7 kriteria subsidi & KUR secara otomatis.</div></div>
+        <div class="fstep"><div class="fstep-num done">✓</div><div class="fstep-title">Terima Subsidi</div><div class="fstep-desc">Pupuk/pembiayaan tersalur. Musim tanam dimulai secara resmi.</div></div>
+        <div class="fstep"><div class="fstep-num" style="border-color:rgba(200,146,42,.5);color:var(--gold)">4</div><div class="fstep-title">Laporan Tengah Musim</div><div class="fstep-desc">Petani upload foto + estimasi yield. Satelit update NDVI.</div></div>
+        <div class="fstep"><div class="fstep-num">5</div><div class="fstep-title">Laporan Panen</div><div class="fstep-desc">Yield aktual + harga jual + pendapatan bersih wajib dilaporkan.</div></div>
+        <div class="fstep"><div class="fstep-num">6</div><div class="fstep-title">Analisis Efektivitas</div><div class="fstep-desc">Laporan otomatis NDVI delta + dampak pendapatan ke Kementan.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT -->
+  <section style="padding:64px 4%">
+    <div class="sec-inner">
+      <div class="sec-tag">Dampak Terukur</div>
+      <h2 class="sec-title">Ketahanan pangan dimulai dari data yang jujur</h2>
+      <div class="impact-grid">
+        <div class="impact-card ic-green">
+          <div class="ic-who">Untuk Petani</div>
+          <div class="ic-num green">+34%</div>
+          <div class="ic-title">Pendapatan bersih rata-rata</div>
+          <div class="ic-desc">Eliminasi tengkulak via pasar langsung + akses pembiayaan KUR berbunga rendah berbasis data riil, bukan penilaian subjektif.</div>
+        </div>
+        <div class="impact-card ic-gold">
+          <div class="ic-who">Untuk Pemerintah</div>
+          <div class="ic-num gold">Rp16T</div>
+          <div class="ic-title">Potensi efisiensi subsidi/tahun</div>
+          <div class="ic-desc">Verifikasi 100% penerima subsidi secara otomatis + monitoring dampak produktivitas per musim — mengakhiri kebocoran 30% yang dicatat BPK 2022.</div>
+        </div>
+        <div class="impact-card ic-blue">
+          <div class="ic-who">Untuk Bank Himbara</div>
+          <div class="ic-num blue">Rp300T</div>
+          <div class="ic-title">Target KUR dengan risiko terukur</div>
+          <div class="ic-desc">Pipeline credit scoring terstandar dan dapat diaudit — sesuai kebijakan ICS KUR 2025 Kemenko Perekonomian — menggantikan penilaian subjektif.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-sec">
+    <h2>Mulai digitalisasi pertanian Anda hari ini</h2>
+    <p>Cek kelayakan subsidi, pantau lahan lewat satelit, dan bangun rekam jejak pembiayaan — semua gratis untuk petani.</p>
+    <div class="cta-btns">
+      <button class="btn-primary" onclick="goPage('validasi')">Cek Kelayakan Saya →</button>
+      <button class="btn-outline-w" onclick="goPage('monitoring')">Lihat Sistem Monitoring</button>
+    </div>
+  </div>
+
+  <footer><div class="footer-inner"><span class="footer-copy">© 2025 TaniNusa. Digitalisasi Ketahanan Pangan Indonesia.</span><div class="footer-links"><a href="#">Tentang</a><a href="#">Kebijakan Data</a><a href="#">API Docs</a><a href="#">Kementan</a><a href="#">Himbara</a></div></div></footer>
+</div>
+
+<!-- =================== VALIDASI PAGE =================== -->
+<div id="page-validasi" class="page">
+  <div class="val-layout">
+    <div class="val-header">
+      <div class="sec-tag" style="text-align:center">Validasi Kelayakan</div>
+      <h2>Apakah saya layak mendapat subsidi pupuk atau KUR?</h2>
+      <p>Sistem memeriksa 7–8 kriteria secara otomatis menggunakan data satelit Sentinel-2, e-RDKK Kementan, dan histori transaksi TaniNusa. Hasilnya transparan, teraudit, dan instan.</p>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-nav" id="valSteps">
+      <div class="step-item"><div class="step-circle active" id="sc1">1</div><span class="step-label active">Pilih Jenis</span></div>
+      <div class="step-line done"></div>
+      <div class="step-item"><div class="step-circle" id="sc2">2</div><span class="step-label">Data Diri</span></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-circle" id="sc3">3</div><span class="step-label">Verifikasi AI</span></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-circle" id="sc4">✓</div><span class="step-label">Hasil</span></div>
+    </div>
+
+    <!-- STEP 1: Type selection -->
+    <div id="valStep1">
+      <div class="type-toggle">
+        <button class="type-btn active" id="typeBtnSubsidi" onclick="selectType('subsidi')">
+          <div class="type-btn-icon">🌱</div>
+          <span class="type-btn-title">Subsidi Pupuk</span>
+          <span class="type-btn-sub">Pupuk bersubsidi Urea & NPK dari Kementan</span>
+        </button>
+        <button class="type-btn" id="typeBtnKUR" onclick="selectType('kur')">
+          <div class="type-btn-icon">🏦</div>
+          <span class="type-btn-title">KUR Pertanian</span>
+          <span class="type-btn-sub">Kredit Usaha Rakyat bunga rendah via Himbara</span>
+        </button>
+      </div>
+
+      <div id="infoSubsidi" style="background:var(--success-bg);border:1px solid var(--success-border);border-radius:var(--r12);padding:18px;margin-bottom:20px">
+        <div style="font-weight:600;font-size:14px;color:var(--success-text);margin-bottom:8px">🌱 Subsidi Pupuk — Kriteria Kelayakan</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:var(--text-m)">
+          <div>✓ Petani aktif dengan lahan ≤ 2 ha</div>
+          <div>✓ Komoditas pangan strategis (padi, jagung, kedelai)</div>
+          <div>✓ Terdaftar atau bisa terdaftar di e-RDKK Kementan</div>
+          <div>✓ Lahan aktif dibuktikan NDVI ≥ 0.3</div>
+          <div>✓ Bukan badan usaha / perusahaan pertanian</div>
+          <div>✓ Belum menerima subsidi komoditas sama musim ini</div>
+          <div>✓ Tidak tumpang tindih koordinat lahan</div>
+        </div>
+      </div>
+      <div id="infoKUR" style="display:none;background:var(--info-bg);border:1px solid var(--info-border);border-radius:var(--r12);padding:18px;margin-bottom:20px">
+        <div style="font-weight:600;font-size:14px;color:var(--info-text);margin-bottom:8px">🏦 KUR Pertanian — Kriteria Kelayakan</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:var(--text-m)">
+          <div>✓ Credit score TaniNusa ≥ 600/1000</div>
+          <div>✓ Histori transaksi marketplace ≥ 3 bulan</div>
+          <div>✓ Lahan terverifikasi aktif via satelit</div>
+          <div>✓ Komoditas dengan permintaan pasar terverifikasi</div>
+          <div>✓ Bukan debitur bermasalah (NPL/SLIK OJK)</div>
+          <div>✓ Sudah selesaikan laporan panen terakhir</div>
+          <div>✓ Identitas terverifikasi (NIK + biometrik)</div>
+          <div>✓ Plafon sesuai kapasitas produksi lahan</div>
+        </div>
+      </div>
+      <button class="btn-green" style="width:100%" onclick="goValStep(2)">Lanjut: Isi Data Diri →</button>
+    </div>
+
+    <!-- STEP 2: Form -->
+    <div id="valStep2" style="display:none">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header"><div><div class="card-title">Data Petani</div><div class="card-sub">Diverifikasi dengan NIK Dukcapil</div></div></div>
+        <div class="field-row-2" style="margin-bottom:12px">
+          <div class="field"><label>Nama Lengkap</label><input type="text" placeholder="Sesuai KTP" value="Budi Santoso"></div>
+          <div class="field"><label>NIK</label><input type="text" placeholder="16 digit" value="3208xxxxxxxxxx01"></div>
+        </div>
+        <div class="field-row-2" style="margin-bottom:12px">
+          <div class="field"><label>Kabupaten / Kota</label><select><option>Karawang</option><option>Bogor</option><option>Garut</option><option>Subang</option></select></div>
+          <div class="field"><label>Kecamatan</label><input type="text" value="Karawang Barat"></div>
+        </div>
+        <div class="field-row-2">
+          <div class="field"><label>Komoditas Utama</label><select><option>Padi</option><option>Jagung</option><option>Kedelai</option><option>Cabai</option></select></div>
+          <div class="field"><label>Luas Lahan Total (ha)</label><input type="number" value="2.4" step="0.1"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header"><div><div class="card-title">Koordinat Lahan</div><div class="card-sub">Dipakai untuk verifikasi NDVI Sentinel-2</div></div></div>
+        <div class="field-row-2" style="margin-bottom:12px">
+          <div class="field"><label>Latitude</label><input type="text" value="-6.3241" placeholder="-6.3241"></div>
+          <div class="field"><label>Longitude</label><input type="text" value="107.3319" placeholder="107.3319"></div>
+        </div>
+        <div style="background:var(--cream);border-radius:var(--r8);height:100px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-s);border:1px dashed var(--cream-dd)">📍 Peta interaktif — klik untuk pin lokasi lahan</div>
+      </div>
+      <div id="valKURfields" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header"><div><div class="card-title">Informasi KUR</div></div></div>
+          <div class="field-row-2">
+            <div class="field"><label>Plafon Diajukan (Rp juta)</label><input type="number" value="50"></div>
+            <div class="field"><label>Bank Himbara Pilihan</label><select><option>BRI</option><option>BNI</option><option>Bank Mandiri</option><option>BTN</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-ghost" onclick="goValStep(1)">← Kembali</button>
+        <button class="btn-green" style="flex:1" onclick="goValStep(3)">Verifikasi Sekarang →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Verification in progress -->
+    <div id="valStep3" style="display:none">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header"><div><div class="card-title" id="val3Title">Memverifikasi Kelayakan Subsidi Pupuk</div><div class="card-sub">AI sedang memeriksa semua kriteria secara otomatis</div></div><span class="badge blue">Sedang berjalan</span></div>
+        <div class="criteria-grid" id="criteriaGrid">
+          <!-- Filled by JS -->
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn-ghost" onclick="goValStep(2)">← Kembali</button>
+          <button class="btn-green" style="flex:1" id="seeResultBtn" onclick="goValStep(4)">Lihat Hasil Lengkap →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Result -->
+    <div id="valStep4" style="display:none">
+      <div class="val-result layak" id="valResultBox">
+        <div class="vr-top">
+          <div class="vr-icon">🎉</div>
+          <div>
+            <div class="vr-title white" id="vrTitle">Budi Santoso — Layak Mendapat Subsidi Pupuk</div>
+            <div class="vr-sub light" id="vrSub">7 dari 7 kriteria terpenuhi · Verifikasi selesai 05 Apr 2025, 09.14 WIB</div>
+          </div>
+        </div>
+        <div class="vr-details" id="vrDetails">
+          <div class="vrd"><div class="vrd-label">Alokasi Pupuk Urea</div><div class="vrd-val">200 kg</div></div>
+          <div class="vrd"><div class="vrd-label">Alokasi Pupuk NPK</div><div class="vrd-val">100 kg</div></div>
+          <div class="vrd"><div class="vrd-label">NDVI Lahan</div><div class="vrd-val">0.72 — Aktif ✓</div></div>
+        </div>
+        <div class="vr-actions">
+          <button class="btn-primary" onclick="goPage('monitoring')">Mulai Monitoring Musim Tanam →</button>
+          <button class="btn-outline-w">↓ Unduh Surat Kelayakan</button>
+          <button class="btn-outline-w">Bagikan ke e-RDKK</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-header"><div><div class="card-title">Apa yang terjadi selanjutnya?</div></div></div>
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;gap:12px;padding:12px;background:var(--cream);border-radius:var(--r8)"><span style="font-size:20px">📋</span><div><div style="font-weight:600;font-size:13px;color:var(--gd)">Data dikirim ke e-RDKK Kementan</div><div style="font-size:12px;color:var(--text-s);margin-top:2px">Validasi kelayakan tercatat di sistem pemerintah secara otomatis</div></div></div>
+          <div style="display:flex;gap:12px;padding:12px;background:var(--cream);border-radius:var(--r8)"><span style="font-size:20px">📡</span><div><div style="font-weight:600;font-size:13px;color:var(--gd)">Monitoring satelit dimulai</div><div style="font-size:12px;color:var(--text-s);margin-top:2px">NDVI lahan Anda akan dipantau setiap 5 hari selama musim tanam</div></div></div>
+          <div style="display:flex;gap:12px;padding:12px;background:var(--warn-bg);border-radius:var(--r8);border:1px solid var(--warn-border)"><span style="font-size:20px">⚠️</span><div><div style="font-weight:600;font-size:13px;color:var(--warn-text)">Wajib lapor panen di akhir musim</div><div style="font-size:12px;color:var(--text-m);margin-top:2px">Jika tidak lapor, Anda tidak dapat mengajukan subsidi musim berikutnya. <strong>Laporan membuka akses subsidi & KUR yang lebih besar.</strong></div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn-ghost" onclick="goValStep(3)">← Lihat Detail Verifikasi</button>
+        <button class="btn-green" style="flex:1" onclick="goPage('monitoring')">Lanjut ke Monitoring Subsidi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MONITORING SUBSIDI PAGE =================== -->
+<div id="page-monitoring" class="page">
+  <div class="mon-layout">
+    <div class="mon-header-row">
+      <div>
+        <div class="sec-tag">Monitoring Subsidi</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gd)">Siklus Subsidi Pupuk — Budi Santoso</h2>
+        <p style="color:var(--text-s);font-size:13px;margin-top:4px">Karawang Barat · 2,4 ha Padi Ciherang · ID Lahan: TN-LH-2024-KRW-4821</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge green">● Musim Tanam Aktif</span>
+        <button class="btn-green" onclick="openLaporanModal()">+ Buat Laporan Panen</button>
+      </div>
+    </div>
+
+    <!-- Effectiveness Summary -->
+    <div class="eff-summary">
+      <div class="eff-card"><div class="eff-card-val green">+28%</div><div class="eff-card-lbl">Peningkatan NDVI setelah subsidi</div><div class="eff-card-change">0.56 → 0.72 (vs musim lalu 0.61)</div></div>
+      <div class="eff-card"><div class="eff-card-val gold">5.8 t/ha</div><div class="eff-card-lbl">Estimasi yield musim ini</div><div class="eff-card-change">↑ 22% vs baseline 4.75 t/ha</div></div>
+      <div class="eff-card"><div class="eff-card-val blue">Rp8.4jt</div><div class="eff-card-lbl">Pendapatan bersih bulan ini</div><div class="eff-card-change">↑ 34% dari eliminasi tengkulak</div></div>
+    </div>
+
+    <!-- Season tabs -->
+    <div class="season-tabs">
+      <button class="season-tab active">MT-2 2025 (Aktif)</button>
+      <button class="season-tab">MT-1 2025 (Selesai)</button>
+      <button class="season-tab">MT-2 2024 (Selesai)</button>
+      <button class="season-tab" style="margin-left:auto;background:var(--cream)">+ Musim Baru</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+
+      <!-- TIMELINE -->
+      <div>
+        <div class="mon-timeline">
+
+          <!-- FASE 1: Registrasi & Baseline -->
+          <div class="tl-phase">
+            <div class="tl-left">
+              <div style="display:flex;justify-content:flex-end"><div class="tl-dot done">✓</div></div>
+              <div class="tl-date">Jan 12, 2025</div>
+              <div class="tl-phase-label">Pra-Musim</div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-card done-card">
+                <div class="tl-card-header">
+                  <div><div class="tl-card-title">📍 Baseline Lahan Terverifikasi</div><div class="tl-card-sub">Sentinel-2 mengambil kondisi awal sebelum subsidi</div></div>
+                  <span class="badge green">Selesai</span>
+                </div>
+                <div class="ba-grid">
+                  <div class="ba-side"><div class="ba-label before">⚫ Kondisi Awal (Sebelum Subsidi)</div><div class="ba-row"><span class="ba-key">NDVI rata-rata</span><span class="ba-val">0.56</span></div><div class="ba-row"><span class="ba-key">Luas aktif</span><span class="ba-val">2.1 ha / 2.4 ha</span></div><div class="ba-row"><span class="ba-key">Est. yield baseline</span><span class="ba-val">4.75 t/ha</span></div><div class="ba-row"><span class="ba-key">Kondisi tanah</span><span class="ba-val">Sedang</span></div></div>
+                  <div class="ba-divider"></div>
+                  <div class="ba-side"><div class="ba-label after">🛰️ Data Satelit</div><div class="ba-row"><span class="ba-key">Sumber</span><span class="ba-val">Sentinel-2 ESA</span></div><div class="ba-row"><span class="ba-key">Resolusi</span><span class="ba-val">10 meter</span></div><div class="ba-row"><span class="ba-key">Tanggal citra</span><span class="ba-val">10 Jan 2025</span></div><div class="ba-row"><span class="ba-key">Cloud cover</span><span class="ba-val">3.2%</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FASE 2: Validasi & Terima Subsidi -->
+          <div class="tl-phase">
+            <div class="tl-left">
+              <div style="display:flex;justify-content:flex-end"><div class="tl-dot done">✓</div></div>
+              <div class="tl-date">Jan 20, 2025</div>
+              <div class="tl-phase-label">Subsidi Cair</div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-card done-card">
+                <div class="tl-card-header">
+                  <div><div class="tl-card-title">✅ Subsidi Pupuk Diterima</div><div class="tl-card-sub">Validasi 7/7 kriteria · Musim tanam dimulai secara resmi</div></div>
+                  <span class="badge green">Terverifikasi</span>
+                </div>
+                <div class="subsidi-list">
+                  <div class="subsidi-item">
+                    <div class="si-top"><span class="si-icon">🌾</span><div><div class="si-name">Pupuk Urea Bersubsidi</div><div class="si-detail">Kode alokasi: KRW-2025-MT2-U-4821</div></div></div>
+                    <div class="si-meta"><div><div class="si-amount">200 <span style="font-size:12px;font-family:'Plus Jakarta Sans',sans-serif">kg</span></div><div class="si-unit">Harga: Rp2.250/kg (subsidi Rp4.500)</div></div><span class="badge green">Diterima</span></div>
+                  </div>
+                  <div class="subsidi-item">
+                    <div class="si-top"><span class="si-icon">💊</span><div><div class="si-name">Pupuk NPK Phonska</div><div class="si-detail">Kode alokasi: KRW-2025-MT2-N-4821</div></div></div>
+                    <div class="si-meta"><div><div class="si-amount">100 <span style="font-size:12px;font-family:'Plus Jakarta Sans',sans-serif">kg</span></div><div class="si-unit">Harga: Rp2.300/kg (subsidi Rp4.700)</div></div><span class="badge green">Diterima</span></div>
+                  </div>
+                </div>
+                <div class="delta-strip" style="margin-top:14px">
+                  <div class="delta-item"><div class="delta-val">Rp2,3jt</div><div class="delta-lbl">Nilai subsidi diterima</div></div>
+                  <div class="delta-item"><div class="delta-val">7/7</div><div class="delta-lbl">Kriteria terpenuhi</div></div>
+                  <div class="delta-item"><div class="delta-val">Jan 20</div><div class="delta-lbl">Tanggal cair</div></div>
+                  <div class="delta-item"><div class="delta-val">Apr 20</div><div class="delta-lbl">Deadline laporan</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FASE 3: Mid-season -->
+          <div class="tl-phase">
+            <div class="tl-left">
+              <div style="display:flex;justify-content:flex-end"><div class="tl-dot done">✓</div></div>
+              <div class="tl-date">Mar 5, 2025</div>
+              <div class="tl-phase-label">Tengah Musim</div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-card done-card">
+                <div class="tl-card-header">
+                  <div><div class="tl-card-title">📸 Laporan Tengah Musim — Sudah Dilaporkan</div><div class="tl-card-sub">Minggu ke-6 setelah pemupukan · Wajib dilaporkan</div></div>
+                  <span class="badge green">Laporan Diterima</span>
+                </div>
+                <div class="ba-grid">
+                  <div class="ba-side"><div class="ba-label before">Sebelum (Jan 2025)</div><div class="ba-row"><span class="ba-key">NDVI</span><span class="ba-val">0.56</span></div><div class="ba-row"><span class="ba-key">Tinggi tanaman</span><span class="ba-val">~30 cm</span></div><div class="ba-row"><span class="ba-key">Kondisi</span><span class="ba-val">Vegetatif awal</span></div></div>
+                  <div class="ba-divider"></div>
+                  <div class="ba-side"><div class="ba-label after">Sesudah (Mar 2025)</div><div class="ba-row"><span class="ba-key">NDVI</span><span class="ba-val improved">0.72 (+28%)</span></div><div class="ba-row"><span class="ba-key">Tinggi tanaman</span><span class="ba-val improved">~75 cm</span></div><div class="ba-row"><span class="ba-key">Kondisi</span><span class="ba-val improved">Vegetatif prima</span></div></div>
+                </div>
+                <div style="margin-top:12px;padding:10px 12px;background:var(--success-bg);border-radius:var(--r8);font-size:12px;color:var(--success-text);display:flex;align-items:center;gap:8px">
+                  <span>✓</span><span><strong>NDVI meningkat 28%</strong> setelah pemupukan — subsidi berdampak positif pada produktivitas lahan. Data otomatis dikirim ke laporan Kementan.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FASE 4: Harvest Report (ACTIVE) -->
+          <div class="tl-phase">
+            <div class="tl-left">
+              <div style="display:flex;justify-content:flex-end"><div class="tl-dot active">!</div></div>
+              <div class="tl-date">Apr 20, 2025</div>
+              <div class="tl-phase-label" style="color:var(--gold);font-weight:600">Laporan Panen</div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-card active-card">
+                <div class="tl-card-header">
+                  <div><div class="tl-card-title">🌾 Laporan Panen — Wajib Dilaporkan</div><div class="tl-card-sub">Deadline: 20 April 2025 · Sisa <strong style="color:var(--gold)">14 hari</strong></div></div>
+                  <span class="badge amber">Menunggu</span>
+                </div>
+                <div class="kewajiban-box">
+                  <span class="kb-icon">⚠️</span>
+                  <div>
+                    <div class="kb-title">Wajib dilaporkan sebelum deadline</div>
+                    <div class="kb-desc">Jika tidak lapor: (1) Tidak dapat mengajukan subsidi musim MT-1 2026, (2) Credit score turun 50 poin, (3) Ditandai sebagai "tidak kooperatif" di sistem Kementan. <strong>Laporan Anda membantu petani lain mendapat subsidi lebih tepat sasaran.</strong></div>
+                  </div>
+                </div>
+                <div class="report-form" style="margin-top:14px">
+                  <div class="field-row-2">
+                    <div class="field"><label>Yield Aktual (kg/ha)</label><input type="number" placeholder="Misal: 5800"></div>
+                    <div class="field"><label>Luas Dipanen (ha)</label><input type="number" value="2.4" step="0.1"></div>
+                  </div>
+                  <div class="field-row-2">
+                    <div class="field"><label>Harga Jual (Rp/kg)</label><input type="number" placeholder="Misal: 7200"></div>
+                    <div class="field"><label>Total Pendapatan Kotor (Rp)</label><input type="number" placeholder="Otomatis terhitung"></div>
+                  </div>
+                  <div class="field"><label>Biaya Produksi Total (Rp)</label><input type="number" placeholder="Biaya buruh, pupuk non-subsidi, dll"></div>
+                  <div class="field"><label>Catatan Kondisi Lahan / Kendala</label><textarea placeholder="Contoh: ada serangan hama wereng di minggu ke-8, tapi berhasil ditangani..."></textarea></div>
+                  <div class="upload-area">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-label"><strong>Upload foto panen</strong> atau seret ke sini</div>
+                    <div style="font-size:11px;color:var(--text-s);margin-top:4px">Min. 2 foto: hamparan lahan saat panen + struk/nota penjualan</div>
+                  </div>
+                  <button class="btn-green" style="width:100%" onclick="submitLaporan()">Kirim Laporan Panen →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FASE 5: Analysis (pending) -->
+          <div class="tl-phase">
+            <div class="tl-left">
+              <div style="display:flex;justify-content:flex-end"><div class="tl-dot pending"></div></div>
+              <div class="tl-date">Apr 25, 2025</div>
+              <div class="tl-phase-label">Analisis</div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-card pending-card">
+                <div class="tl-card-header">
+                  <div><div class="tl-card-title" style="color:var(--text-s)">📊 Analisis Efektivitas Subsidi</div><div class="tl-card-sub">Otomatis setelah laporan panen diterima</div></div>
+                  <span class="badge" style="background:var(--cream-d);color:var(--text-s)">Menunggu</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-s);line-height:1.65">
+                  Sistem akan menghitung: NDVI delta (sebelum vs sesudah subsidi), yield aktual vs estimasi baseline, ROI subsidi per kg pupuk, dan dampak pada pendapatan bersih petani. Laporan dikirim otomatis ke dashboard Kementan.
+                </div>
+                <div style="margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                  <div style="background:var(--cream);border-radius:var(--r8);padding:10px;text-align:center;font-size:11px;color:var(--text-s)">NDVI Delta<br><strong style="color:var(--gd);font-size:13px">—</strong></div>
+                  <div style="background:var(--cream);border-radius:var(--r8);padding:10px;text-align:center;font-size:11px;color:var(--text-s)">Yield vs Baseline<br><strong style="color:var(--gd);font-size:13px">—</strong></div>
+                  <div style="background:var(--cream);border-radius:var(--r8);padding:10px;text-align:center;font-size:11px;color:var(--text-s)">ROI Subsidi<br><strong style="color:var(--gd);font-size:13px">—</strong></div>
+                  <div style="background:var(--cream);border-radius:var(--r8);padding:10px;text-align:center;font-size:11px;color:var(--text-s)">Dampak Income<br><strong style="color:var(--gd);font-size:13px">—</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- NDVI Monitor -->
+        <div class="card-sm">
+          <div class="card-header" style="margin-bottom:12px"><div><div class="card-title">NDVI Real-time</div><div class="card-sub">Update 5 hari lalu · Sentinel-2</div></div><span class="badge green">Sehat</span></div>
+          <div class="ndvi-map" id="monNdvi"></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:var(--text-s)"><span>Kering</span><div style="flex:1;height:4px;background:linear-gradient(to right,#8B4513,#D4A017,#90EE90,#228B22);border-radius:2px"></div><span>Subur</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+            <div style="background:var(--cream);border-radius:var(--r8);padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-s)">NDVI Sekarang</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--gd)">0.72</div></div>
+            <div style="background:var(--success-bg);border-radius:var(--r8);padding:10px;text-align:center;border:1px solid var(--success-border)"><div style="font-size:10px;color:var(--success-text)">vs Baseline</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--success-text)">+28%</div></div>
+          </div>
+        </div>
+
+        <!-- Musim Sebelumnya (comparison) -->
+        <div class="card-sm">
+          <div class="card-header" style="margin-bottom:12px"><div><div class="card-title">Perbandingan Musim</div><div class="card-sub">Before vs After subsidi</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">NDVI Baseline (Jan)</span><span class="ba-val">0.56</span></div>
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">NDVI Sekarang (Apr)</span><span class="ba-val improved">0.72 ↑</span></div>
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">Est. Yield Baseline</span><span class="ba-val">4.75 t/ha</span></div>
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">Est. Yield Sekarang</span><span class="ba-val improved">5.8 t/ha ↑</span></div>
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">Pendapatan MT-1 2025</span><span class="ba-val">Rp18.2jt</span></div>
+            <div class="ba-row" style="font-size:12px"><span class="ba-key">Est. Pendapatan MT-2</span><span class="ba-val improved">Rp24.1jt ↑</span></div>
+          </div>
+          <div style="margin-top:12px;padding:10px;background:var(--gd);border-radius:var(--r8);text-align:center">
+            <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px">ROI Subsidi Pupuk Anda</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--gold)">8.4×</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.4)">Rp2.3jt subsidi → est. Rp19.2jt tambahan yield</div>
+          </div>
+        </div>
+
+        <!-- Status kewajiban -->
+        <div class="card-sm">
+          <div class="card-header" style="margin-bottom:12px"><div><div class="card-title">Status Kewajiban Laporan</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;background:var(--success-bg);border-radius:var(--r8);border:1px solid var(--success-border)"><span style="color:var(--success-text);font-weight:500">✓ Laporan Baseline</span><span class="badge green">Selesai</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;background:var(--success-bg);border-radius:var(--r8);border:1px solid var(--success-border)"><span style="color:var(--success-text);font-weight:500">✓ Laporan Tengah Musim</span><span class="badge green">Selesai</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;background:var(--warn-bg);border-radius:var(--r8);border:1px solid var(--warn-border)"><span style="color:var(--warn-text);font-weight:600">⏳ Laporan Panen</span><span class="badge amber">14 hari lagi</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;background:var(--cream);border-radius:var(--r8)"><span style="color:var(--text-s)">○ Analisis Efektivitas</span><span class="badge" style="background:var(--cream-d);color:var(--text-s)">Otomatis</span></div>
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-size:10px;color:var(--text-s);margin-bottom:4px">Progress Laporan Musim Ini</div>
+            <div class="progress-track">
+              <div class="pt-seg" style="flex:2;background:var(--gl)"></div>
+              <div class="pt-seg" style="flex:1;background:var(--gold)"></div>
+              <div class="pt-seg" style="flex:1;background:var(--cream-dd)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-s);margin-top:3px"><span>2 dari 3 laporan wajib selesai</span><span>67%</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== DASHBOARD PAGE =================== -->
+<div id="page-dashboard" class="page">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="su-avatar">BS</div>
+        <div class="su-name">Budi Santoso</div>
+        <div class="su-id">TN-2024-04821 · Karawang</div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">Pembiayaan & Subsidi</div>
+        <button class="sb-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
+        <button class="sb-link" onclick="goPage('validasi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Validasi Kelayakan</button>
+        <button class="sb-link" onclick="goPage('monitoring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>Monitoring Subsidi<span class="sb-badge">!</span></button>
+        <button class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"/></svg>Credit Scoring</button>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">Transaksi</div>
+        <button class="sb-link" onclick="goPage('marketplace')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>Marketplace</button>
+        <button class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>Riwayat</button>
+      </div>
+    </div>
+    <div class="dash-main">
+      <div class="page-header">
+        <h2>Selamat pagi, Budi 👋</h2>
+        <p>Musim Tanam 2 · 2025 · Padi Ciherang · Karawang Barat</p>
+        <div class="dash-actions">
+          <button class="btn-ghost" onclick="goPage('validasi')">✅ Validasi Kelayakan</button>
+          <button class="btn-ghost" onclick="goPage('monitoring')">📡 Monitoring Subsidi</button>
+          <button class="btn-green" onclick="goPage('marketplace')">+ Tambah Listing</button>
+        </div>
+      </div>
+
+      <!-- Alert -->
+      <div style="background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r12);padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="goPage('monitoring')">
+        <span style="font-size:20px">⏳</span>
+        <div style="flex:1"><span style="font-weight:600;font-size:13px;color:var(--warn-text)">Laporan Panen wajib dikirim dalam 14 hari</span><span style="font-size:12px;color:var(--text-m);margin-left:8px">Deadline: 20 April 2025 — jangan sampai terlewat</span></div>
+        <span style="font-size:12px;font-weight:600;color:var(--warn-text)">Buat Laporan →</span>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card"><div class="mc-label">Pendapatan Bulan Ini</div><div class="mc-val" style="font-size:22px">Rp8,4jt</div><div class="mc-change up">↑ 34% vs via tengkulak</div></div>
+        <div class="metric-card"><div class="mc-label">Status Subsidi</div><div class="mc-val" style="font-size:14px;margin-top:6px"><span class="badge green">Aktif ✓</span></div><div class="mc-sub">Pupuk 200kg Urea + 100kg NPK</div></div>
+        <div class="metric-card"><div class="mc-label">Credit Score</div><div class="mc-val" style="font-size:22px">847<span style="font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-s)">/1000</span></div><div class="mc-change up">↑ 23 poin bulan ini</div></div>
+        <div class="metric-card"><div class="mc-label">NDVI Lahan</div><div class="mc-val" style="font-size:22px">0.72</div><div class="mc-change up">↑ +28% dari baseline</div></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Pendapatan Bersih (Rp juta)</div><div class="card-sub">TaniNusa Marketplace vs Estimasi via Tengkulak</div></div><span class="badge green">+34% avg</span></div>
+          <div class="bar-chart">
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gl" style="height:58%"></div></div><div class="bar-lbl">Jan</div></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gray" style="height:36%"></div></div><div class="bar-lbl">Jan*</div></div>
+            <div class="spacer"></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gl" style="height:72%"></div></div><div class="bar-lbl">Feb</div></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gray" style="height:45%"></div></div><div class="bar-lbl">Feb*</div></div>
+            <div class="spacer"></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gl" style="height:66%"></div></div><div class="bar-lbl">Mar</div></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gray" style="height:41%"></div></div><div class="bar-lbl">Mar*</div></div>
+            <div class="spacer"></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gold" style="height:90%"></div></div><div class="bar-lbl">Apr</div></div>
+            <div class="bar-group"><div class="bar-wrap"><div class="bar gray" style="height:55%"></div></div><div class="bar-lbl">Apr*</div></div>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--text-s)">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--gl);display:inline-block"></span>TaniNusa</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--gold);display:inline-block"></span>TaniNusa (Apr est.)</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--cream-dd);display:inline-block"></span>Est. via tengkulak</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Skor Pembiayaan</div><div class="card-sub">Berbasis data riil 4 bulan</div></div></div>
+          <div class="score-ring-wrap">
+            <div class="score-ring">
+              <svg width="110" height="110" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="46" fill="none" stroke="var(--cream-dd)" stroke-width="9"/>
+                <circle cx="55" cy="55" r="46" fill="none" stroke="var(--gl)" stroke-width="9" stroke-dasharray="289" stroke-dashoffset="45" stroke-linecap="round"/>
+              </svg>
+              <div class="score-val"><strong>847</strong><span>dari 1000</span></div>
+            </div>
+            <div class="score-label">✦ Sangat Layak KUR</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+            <div class="sb-row"><span class="sb-key">Konsistensi Transaksi</span><div class="sb-bar"><div class="sb-fill" style="width:92%"></div></div><span class="sb-val">920</span></div>
+            <div class="sb-row"><span class="sb-key">Kualitas Lahan (NDVI)</span><div class="sb-bar"><div class="sb-fill" style="width:84%"></div></div><span class="sb-val">840</span></div>
+            <div class="sb-row"><span class="sb-key">Laporan Lengkap</span><div class="sb-bar"><div class="sb-fill" style="width:100%"></div></div><span class="sb-val">+50</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Transaksi Terakhir</div></div><span class="badge blue">12 transaksi</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Pembeli</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>02 Apr 2025</td><td>RS Siloam Karawang</td><td class="td-green">Rp5.760.000</td><td><span class="badge green">Lunas</span></td></tr>
+                <tr><td>28 Mar</td><td>Kantin BUMN Jababeka</td><td class="td-green">Rp3.550.000</td><td><span class="badge green">Lunas</span></td></tr>
+                <tr><td>15 Mar</td><td>RS Siloam Karawang</td><td class="td-green">Rp7.200.000</td><td><span class="badge amber">Proses</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">NDVI Lahan Real-time</div><div class="card-sub">Sentinel-2 · 5 hari lalu</div></div><span class="badge green">Sehat</span></div>
+          <div class="ndvi-map" id="dashNdvi"></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;color:var(--text-s)"><span>Kering</span><div style="flex:1;height:4px;background:linear-gradient(to right,#8B4513,#D4A017,#90EE90,#228B22);border-radius:2px"></div><span>Subur</span></div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <div style="flex:1;background:var(--cream);border-radius:var(--r8);padding:8px;text-align:center;font-size:11px"><div style="color:var(--text-s)">NDVI</div><div style="font-weight:600;color:var(--gd)">0.72</div></div>
+            <div style="flex:1;background:var(--success-bg);border-radius:var(--r8);padding:8px;text-align:center;font-size:11px;border:1px solid var(--success-border)"><div style="color:var(--success-text)">vs Baseline</div><div style="font-weight:600;color:var(--success-text)">+28%</div></div>
+            <div style="flex:1;background:var(--cream);border-radius:var(--r8);padding:8px;text-align:center;font-size:11px"><div style="color:var(--text-s)">Yield Est.</div><div style="font-weight:600;color:var(--gd)">5.8t/ha</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MARKETPLACE PAGE =================== -->
+<div id="page-marketplace" class="page">
+  <div class="mkt-layout">
+    <div class="mkt-top">
+      <div><h2 style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--gd)">Marketplace TaniNusa</h2><p style="color:var(--text-s);font-size:13px;margin-top:4px">Petani, kelompok tani, dan koperasi terverifikasi satelit · Harga referensi PIHPS Bank Indonesia</p></div>
+      <div style="display:flex;gap:8px"><button class="btn-ghost">🔍 Cari Produk</button><button class="btn-green">+ Jual Produk</button></div>
+    </div>
+
+    <!-- Seller type summary -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+      <div style="background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:14px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px">👤</span>
+        <div><div style="font-weight:600;font-size:14px;color:var(--gd)">Petani Perorangan</div><div style="font-size:11px;color:var(--text-s);margin-top:2px">Terdaftar & terverifikasi NIK · Volume kecil–menengah</div></div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:14px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px">👥</span>
+        <div><div style="font-weight:600;font-size:14px;color:var(--gd)">Kelompok Tani</div><div style="font-size:11px;color:var(--text-s);margin-top:2px">5–20 anggota · Lahan tergabung · Stok lebih besar</div></div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--cream-dd);border-radius:var(--r12);padding:14px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px">🏛️</span>
+        <div><div style="font-weight:600;font-size:14px;color:var(--gd)">Koperasi Tani</div><div style="font-size:11px;color:var(--text-s);margin-top:2px">Badan hukum resmi · Kapasitas besar · Kontrak rutin</div></div>
+      </div>
+    </div>
+
+    <div class="harga-panel">
+      <div class="hp-title">Harga Acuan PIHPS BI · Update 05 Apr 2025, 09.00 WIB</div>
+      <div class="harga-items">
+        <div class="hi"><div class="hi-name">Beras Medium</div><div class="hi-price">Rp13.800</div><div class="hi-change hi-up">▲1.2%</div></div>
+        <div class="hi"><div class="hi-name">Jagung Pipil</div><div class="hi-price">Rp6.200</div><div class="hi-change hi-dn">▼0.5%</div></div>
+        <div class="hi"><div class="hi-name">Cabai Merah</div><div class="hi-price">Rp32.500</div><div class="hi-change hi-up">▲3.8%</div></div>
+        <div class="hi"><div class="hi-name">Bawang Merah</div><div class="hi-price">Rp28.000</div><div class="hi-change hi-dn">▼1.1%</div></div>
+        <div class="hi"><div class="hi-name">Kedelai</div><div class="hi-price">Rp9.400</div><div class="hi-change hi-up">▲0.3%</div></div>
+        <div class="hi"><div class="hi-name">Gula Pasir</div><div class="hi-price">Rp15.200</div><div class="hi-change hi-up">▲0.8%</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <div class="filter-bar" style="margin-bottom:0;flex:1">
+        <button class="filter-chip active" onclick="setFilter(this)">Semua</button>
+        <button class="filter-chip" onclick="setFilter(this)">Padi & Beras</button>
+        <button class="filter-chip" onclick="setFilter(this)">Sayuran</button>
+        <button class="filter-chip" onclick="setFilter(this)">Palawija</button>
+        <button class="filter-chip" onclick="setFilter(this)">Rempah</button>
+      </div>
+      <div class="filter-bar" style="margin-bottom:0">
+        <button class="filter-chip" onclick="setSellerFilter(this,'semua')" id="sf-semua" style="background:var(--gd);color:#fff;border-color:var(--gd)">👤👥🏛️ Semua Penjual</button>
+        <button class="filter-chip" onclick="setSellerFilter(this,'petani')" id="sf-petani">👤 Petani</button>
+        <button class="filter-chip" onclick="setSellerFilter(this,'poktan')" id="sf-poktan">👥 Kelompok Tani</button>
+        <button class="filter-chip" onclick="setSellerFilter(this,'koperasi')" id="sf-koperasi">🏛️ Koperasi</button>
+
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+      <!-- PETANI PERORANGAN -->
+      <div class="prod-card" data-seller="petani">
+        <div class="prod-img" style="background:#F0FDF4">🌾
+          <div class="prod-badge-wrap"><span class="badge amber">Best Seller</span></div>
+        </div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-petani">👤 Petani</span></div>
+          <div class="prod-name">Padi Ciherang Premium</div>
+          <div class="prod-farmer"><strong>Budi Santoso</strong> · Karawang Barat · 2,4 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp7.200<small>/kg</small></div><div class="prod-ref">Ref. PIHPS: Rp13.800/kg beras</div></div><div class="prod-stock">Stok: 800 kg</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="petani">
+        <div class="prod-img" style="background:#FFF7ED">🌽</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-petani">👤 Petani</span></div>
+          <div class="prod-name">Jagung Manis Segar</div>
+          <div class="prod-farmer"><strong>Siti Rahayu</strong> · Purwakarta · 1,8 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp5.500<small>/kg</small></div><div class="prod-ref">Ref. PIHPS: Rp6.200/kg</div></div><div class="prod-stock">Stok: 1,2 ton</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="petani">
+        <div class="prod-img" style="background:#FFF1F2">🧅</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-petani">👤 Petani</span></div>
+          <div class="prod-name">Bawang Merah Brebes</div>
+          <div class="prod-farmer"><strong>Ahmad Fauzi</strong> · Brebes · 1,2 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp27.000<small>/kg</small></div><div class="prod-ref">Ref. PIHPS: Rp28.000/kg</div></div><div class="prod-stock">Stok: 500 kg</div></div>
+        </div>
+      </div>
+
+      <!-- KELOMPOK TANI -->
+      <div class="prod-card" data-seller="poktan">
+        <div class="prod-img" style="background:#F0FDF4">🌾</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-poktan">👥 Kelompok Tani</span></div>
+          <div class="prod-name">Beras Pandan Wangi Grade A</div>
+          <div class="prod-farmer"><strong>Poktan Sari Bumi</strong> · Cianjur · 12 anggota · 28 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp8.500<small>/kg</small></div><div class="prod-ref">Min. order: 500 kg · Kontrak tersedia</div></div><div class="prod-stock">Stok: 8,5 ton</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="poktan">
+        <div class="prod-img" style="background:#FFFBEB">🌶️</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-poktan">👥 Kelompok Tani</span></div>
+          <div class="prod-name">Cabai Rawit Merah Segar</div>
+          <div class="prod-farmer"><strong>Poktan Mekar Jaya</strong> · Garut · 8 anggota · 14 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp29.000<small>/kg</small></div><div class="prod-ref">Ref. PIHPS: Rp32.500/kg</div></div><div class="prod-stock">Stok: 3,2 ton</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="poktan">
+        <div class="prod-img" style="background:#F0FDF4">🥬</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-poktan">👥 Kelompok Tani</span></div>
+          <div class="prod-name">Sayuran Mix Organik</div>
+          <div class="prod-farmer"><strong>Poktan Hijau Lestari</strong> · Bogor · 15 anggota · 22 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp9.200<small>/kg</small></div><div class="prod-ref">Sertifikat organik aktif</div></div><div class="prod-stock">Stok: 2,8 ton</div></div>
+        </div>
+      </div>
+
+      <!-- KOPERASI -->
+      <div class="prod-card" data-seller="koperasi">
+        <div class="prod-img" style="background:#F0FDF4">🌾</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-koperasi">🏛️ Koperasi</span></div>
+          <div class="prod-name">Beras IR64 Medium Bulk</div>
+          <div class="prod-farmer"><strong>KUD Tani Makmur</strong> · Indramayu · 420 anggota · 850 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp6.800<small>/kg</small></div><div class="prod-ref">Min. order: 5 ton · Kontrak 3 bln tersedia</div></div><div class="prod-stock">Stok: 120 ton</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="koperasi">
+        <div class="prod-img" style="background:#F5F3FF">🫘</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-koperasi">🏛️ Koperasi</span></div>
+          <div class="prod-name">Kedelai Lokal Non-GMO</div>
+          <div class="prod-farmer"><strong>Koperasi Agro Nusantara</strong> · Grobogan · 280 anggota · 560 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp9.000<small>/kg</small></div><div class="prod-ref">Ref. PIHPS: Rp9.400/kg · Bulk discount</div></div><div class="prod-stock">Stok: 45 ton</div></div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-seller="koperasi">
+        <div class="prod-img" style="background:#FFF7ED">🌽</div>
+        <div class="prod-body">
+          <div style="margin-bottom:6px"><span class="seller-tag seller-koperasi">🏛️ Koperasi</span></div>
+          <div class="prod-name">Jagung Pipil Kering</div>
+          <div class="prod-farmer"><strong>KUD Mitra Tani Jaya</strong> · Lampung · 610 anggota · 1.200 ha</div>
+          <div class="prod-bottom"><div><div class="prod-price">Rp5.900<small>/kg</small></div><div class="prod-ref">Min. order: 10 ton · Pengiriman terjadwal</div></div><div class="prod-stock">Stok: 280 ton</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =================== SCRIPT =================== -->
+<script>
+// === PAGE NAVIGATION ===
+const pages = ['landing','validasi','monitoring','dashboard','marketplace'];
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link[id^="nl-"]').forEach(l => l.classList.remove('active'));
+  const el = document.getElementById('nl-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'monitoring' || name === 'dashboard') renderNdvi();
+}
+
+// === NDVI GRIDS ===
+const ndviColors = ['nc-1','nc-2','nc-3','nc-4','nc-5','nc-6','nc-7','nc-8','nc-7','nc-6','nc-5','nc-4'];
+function makeNdvi(id, cols, rows, seed) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let h = '';
+  for (let i = 0; i < cols * rows; i++) {
+    const idx = Math.floor(Math.abs(Math.sin(i * seed + 2.1) * ndviColors.length)) % ndviColors.length;
+    h += `<div class="nc ${ndviColors[idx]}"></div>`;
+  }
+  el.innerHTML = h;
+}
+function renderNdvi() {
+  makeNdvi('dashNdvi', 14, 3, 2.3);
+  makeNdvi('monNdvi', 14, 3, 1.7);
+}
+
+// Hero grid
+function makeHeroGrid() {
+  const el = document.getElementById('heroGrid');
+  if (!el) return;
+  const cls = ['fc-a','fc-b','fc-c','fc-d','fc-e','fc-f','fc-g','fc-c','fc-a','fc-b'];
+  let h = '';
+  for (let i = 0; i < 10 * 4; i++) h += `<div class="fc ${cls[i % cls.length]}"></div>`;
+  el.innerHTML = h;
+}
+makeHeroGrid();
+renderNdvi();
+
+// Animate hero grid
+setInterval(() => {
+  const cells = document.querySelectorAll('#heroGrid .fc');
+  if (!cells.length) return;
+  const idx = Math.floor(Math.random() * cells.length);
+  cells[idx].style.opacity = '0.5';
+  setTimeout(() => cells[idx].style.opacity = '1', 400);
+}, 700);
+
+// === VALIDASI WIZARD ===
+let valType = 'subsidi';
+let valStep = 1;
+
+function selectType(type) {
+  valType = type;
+  document.getElementById('typeBtnSubsidi').classList.toggle('active', type === 'subsidi');
+  document.getElementById('typeBtnKUR').classList.toggle('active', type === 'kur');
+  document.getElementById('infoSubsidi').style.display = type === 'subsidi' ? 'block' : 'none';
+  document.getElementById('infoKUR').style.display = type === 'kur' ? 'block' : 'none';
+}
+
+function goValStep(step) {
+  valStep = step;
+  document.getElementById('valStep1').style.display = step === 1 ? 'block' : 'none';
+  document.getElementById('valStep2').style.display = step === 2 ? 'block' : 'none';
+  document.getElementById('valStep3').style.display = step === 3 ? 'block' : 'none';
+  document.getElementById('valStep4').style.display = step === 4 ? 'block' : 'none';
+  document.getElementById('valKURfields').style.display = (step === 2 && valType === 'kur') ? 'block' : 'none';
+
+  // Update step circles
+  for (let i = 1; i <= 4; i++) {
+    const sc = document.getElementById('sc' + i);
+    if (!sc) continue;
+    sc.classList.remove('active', 'done');
+    if (i < step) sc.classList.add('done');
+    else if (i === step) sc.classList.add('active');
+  }
+
+  if (step === 3) renderCriteria();
+  if (step === 4) renderResult();
+}
+
+const subsideCriteria = [
+  {title:'Status petani aktif', detail:'Bukan perusahaan atau badan usaha pertanian', status:'pass', result:'Petani perorangan · NIK valid'},
+  {title:'Luas lahan ≤ 2 ha', detail:'Batas maksimal penerima subsidi individual', status:'pass', result:'2.4 ha terdeteksi — atas ambang batas'},
+  {title:'Komoditas strategis', detail:'Padi, jagung, kedelai, atau hortikultura strategis', status:'pass', result:'Padi Ciherang ✓'},
+  {title:'Lahan aktif (NDVI ≥ 0.3)', detail:'Diverifikasi Sentinel-2 — lahan benar digunakan', status:'pass', result:'NDVI 0.72 — Aktif & subur ✓'},
+  {title:'Belum terima subsidi komoditas ini', detail:'Cek duplikasi di sistem e-RDKK Kementan', status:'pass', result:'Tidak ada klaim dobel musim ini ✓'},
+  {title:'Tidak tumpang tindih koordinat', detail:'Koordinat GPS lahan unik, tidak overlap petani lain', status:'pass', result:'Koordinat unik terverifikasi ✓'},
+  {title:'Dapat terdaftar di e-RDKK', detail:'Data sesuai format dan persyaratan Kementan', status:'warn', result:'Menunggu sinkronisasi e-RDKK (1–2 hari kerja)'},
+];
+
+const kurCriteria = [
+  {title:'Credit score ≥ 600', detail:'Berdasarkan histori transaksi & data satelit TaniNusa', status:'pass', result:'Skor 847 — Sangat Layak ✓'},
+  {title:'Histori transaksi ≥ 3 bulan', detail:'Rekam jejak penjualan di marketplace TaniNusa', status:'pass', result:'4 bulan aktif · 12 transaksi ✓'},
+  {title:'Lahan aktif terverifikasi', detail:'NDVI Sentinel-2 menunjukkan aktivitas pertanian', status:'pass', result:'2.4 ha aktif · NDVI 0.72 ✓'},
+  {title:'Komoditas terverifikasi permintaan pasar', detail:'Ada pembeli institusional aktif di marketplace', status:'pass', result:'3 pembeli aktif (RS Siloam, Kantin BUMN, Hotel) ✓'},
+  {title:'Tidak ada kredit bermasalah', detail:'Cek SLIK OJK dan histori Himbara', status:'pass', result:'Bersih dari NPL/tunggakan ✓'},
+  {title:'Laporan panen terakhir selesai', detail:'Petani yang tidak lapor tidak dapat akses KUR baru', status:'pass', result:'MT-1 2025 sudah dilaporkan ✓'},
+  {title:'Plafon sesuai kapasitas produksi', detail:'Plafon yang diajukan ≤ kapasitas produksi terverifikasi', status:'pass', result:'Rp50jt ≤ kapasitas estimasi Rp68jt ✓'},
+  {title:'Identitas terverifikasi', detail:'NIK + data biometrik Dukcapil', status:'warn', result:'Menunggu verifikasi biometrik (perlu kunjungi BRI terdekat)'},
+];
+
+function renderCriteria() {
+  const criteria = valType === 'subsidi' ? subsideCriteria : kurCriteria;
+  document.getElementById('val3Title').textContent = valType === 'subsidi' ? 'Memverifikasi Kelayakan Subsidi Pupuk' : 'Memverifikasi Kelayakan KUR Pertanian';
+  const iconMap = {pass:'✓', fail:'✗', warn:'!'};
+  let html = '';
+  criteria.forEach(c => {
+    html += `<div class="criteria-item ${c.status}">
+      <div class="ci-icon ${c.status}">${iconMap[c.status]}</div>
+      <div>
+        <div class="ci-title">${c.title}</div>
+        <div class="ci-detail">${c.detail}</div>
+        <div class="ci-result ${c.status}">${c.result}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('criteriaGrid').innerHTML = html;
+}
+
+function renderResult() {
+  const allPass = valType === 'subsidi' ? 6 : 7;
+  const total = valType === 'subsidi' ? 7 : 8;
+  const box = document.getElementById('valResultBox');
+  box.className = 'val-result layak';
+  document.getElementById('vrTitle').textContent = valType === 'subsidi'
+    ? 'Budi Santoso — Layak Mendapat Subsidi Pupuk'
+    : 'Budi Santoso — Layak Mendapat KUR Pertanian';
+  document.getElementById('vrSub').textContent = `${allPass} dari ${total} kriteria terpenuhi · 1 perlu tindak lanjut · Verifikasi 05 Apr 2025`;
+  if (valType === 'kur') {
+    document.getElementById('vrDetails').innerHTML = `
+      <div class="vrd"><div class="vrd-label">Credit Score</div><div class="vrd-val">847 / 1000</div></div>
+      <div class="vrd"><div class="vrd-label">Rekomendasi Plafon</div><div class="vrd-val">Rp50.000.000</div></div>
+      <div class="vrd"><div class="vrd-label">Bank Pilihan</div><div class="vrd-val">BRI — KUR Mikro</div></div>`;
+  } else {
+    document.getElementById('vrDetails').innerHTML = `
+      <div class="vrd"><div class="vrd-label">Alokasi Urea</div><div class="vrd-val">200 kg</div></div>
+      <div class="vrd"><div class="vrd-label">Alokasi NPK</div><div class="vrd-val">100 kg</div></div>
+      <div class="vrd"><div class="vrd-label">NDVI Lahan</div><div class="vrd-val">0.72 — Aktif ✓</div></div>`;
+  }
+}
+
+// === MONITORING ===
+function submitLaporan() {
+  alert('✅ Laporan Panen berhasil dikirim!\n\nData Anda akan dianalisis sistem dalam 1–2 hari kerja. Laporan efektivitas subsidi otomatis dikirim ke Kementan. Credit score Anda naik +50 poin karena laporan tepat waktu.');
+}
+
+function openLaporanModal() {
+  document.querySelector('.tl-card.active-card').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// === MARKETPLACE FILTERS ===
+function setFilter(el) {
+  document.querySelectorAll('.filter-bar .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+function setSellerFilter(el, type) {
+  ['semua','petani','poktan','koperasi'].forEach(t => {
+    const btn = document.getElementById('sf-' + t);
+    if (btn) { btn.style.background=''; btn.style.color=''; btn.style.borderColor=''; }
+  });
+  el.style.background='var(--gd)'; el.style.color='#fff'; el.style.borderColor='var(--gd)';
+  document.querySelectorAll('#productGrid .prod-card').forEach(card => {
+    card.style.display = (type === 'semua' || card.dataset.seller === type) ? 'block' : 'none';
+  });
+}
+
+// Sidebar links
+document.querySelectorAll('.sb-link').forEach(link => {
+  link.addEventListener('click', function() {
+    if (!this.getAttribute('onclick')) {
+      document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    }
+  });
+});
+
+// Season tabs
+document.querySelectorAll('.season-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
